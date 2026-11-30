@@ -20,6 +20,7 @@ resource "azurerm_storage_queue" "queues" {
     "gallupx-event-tasks",
     "gallupx-fps-engine-tasks",
     "gallupx-notification-tasks",
+    "gallupx-omni-tasks", # Added in Automation Suite 2.2610.0
     "gallupx-tick-tasks",
     "gallupx-webhook-engine-tasks",
   ])

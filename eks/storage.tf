@@ -23,6 +23,10 @@ locals {
     "gallupx-notification-tasks" = {
       visibility_timeout_seconds = 30
     }
+    # Added in Automation Suite 2.2610.0 (checked by uipathctl prereq run)
+    "gallupx-omni-tasks" = {
+      visibility_timeout_seconds = 30
+    }
     "gallupx-tick-tasks" = {
       visibility_timeout_seconds = 30
     }
