@@ -9,14 +9,14 @@ resource "aws_db_subnet_group" "db_subnet" {
 ## DB Parameter Group
 resource "aws_db_parameter_group" "sqlserver_pg" {
   name   = "${var.res_prefix}-sqlserver-pg"
-  family = "sqlserver-se-15.0"
+  family = "sqlserver-se-16.0"
 }
 
 ## DB Option Group
 resource "aws_db_option_group" "sqlserver_opg" {
   name                 = "${var.res_prefix}-sqlserver-opg"
   engine_name          = "sqlserver-se"
-  major_engine_version = "15.00"
+  major_engine_version = "16.00"
 }
 
 ## DB Instance
@@ -24,7 +24,7 @@ resource "aws_db_instance" "sqlserver_instance" {
   identifier     = "${var.res_prefix}-database"
   instance_class = var.db_instance_type
   engine         = "sqlserver-se"
-  engine_version = "15.00.4236.7.v1"
+  engine_version = "16.00.4165.4.v1"
   license_model  = "license-included"
   multi_az       = false
   username       = var.sql_username

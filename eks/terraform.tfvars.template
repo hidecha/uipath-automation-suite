@@ -25,12 +25,12 @@ asrobot_instance_type = "c7a.4xlarge"
 number_of_asrobot_nodes = 1
 gpu_instance_type     = "g4dn.xlarge"
 number_of_gpu_nodes   = 0
-kubernetes_version    = "1.34"
+kubernetes_version    = "1.36"
 s3_bucket_name        = "myeksprefix-*"
 
 # PostgreSQL
 postgres_instance_type  = "db.m6i.xlarge"
-postgres_engine_version = "18.3"
+postgres_engine_version = "16"
 postgres_username       = "postgres_admin"
 postgres_password       = "ChangeMe_PostgresPassword123!"
 postgres_storage_size   = 128

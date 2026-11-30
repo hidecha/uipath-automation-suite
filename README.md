@@ -57,7 +57,7 @@ UiPath Automation Suite を AWS (EKS) または Azure (AKS) にデプロイす�
 | Bastion | Windows Server EC2 + EIP | Windows Server VM + Public IP |
 | Client | Amazon Linux 2023 EC2 | RHEL VM |
 | Kubernetes | EKS (CPU/GPU/ASRobot Node Group) | AKS (Default/ASRobot Node Pool) |
-| SQL Server | RDS SQL Server SE | Azure SQL Server |
+| SQL Server | RDS SQL Server 2022 SE | Azure SQL Database |
 | PostgreSQL | RDS PostgreSQL | Azure Database for PostgreSQL Flexible Server |
 | Redis | ElastiCache Redis | Azure Cache for Redis |
 | ストレージ | EFS + SQS | Storage Account + Queue + Blob |
@@ -90,7 +90,7 @@ cp terraform.tfvars.template terraform.tfvars
 | `db_instance_type` | SQL Server インスタンスタイプ | `db.m6i.2xlarge` |
 | `redis_password` | Redis 認証トークン (16文字以上) | - |
 | `eks_fqdn` | Automation Suite の FQDN | `as.example.com` |
-| `kubernetes_version` | EKS バージョン | `1.34` |
+| `kubernetes_version` | EKS バージョン (2.2610.0 は 1.35〜1.37 に対応) | `1.36` |
 | `cpu_instance_type` | CPU ノードの EC2 インスタンスタイプ | `c7a.8xlarge` |
 | `number_of_cpu_nodes` | CPU ノード数 | `3` |
 | `gpu_instance_type` | GPU ノードの EC2 インスタンスタイプ | `g4dn.xlarge` |
@@ -98,7 +98,7 @@ cp terraform.tfvars.template terraform.tfvars
 | `asrobot_instance_type` | AS Robot ノードの EC2 インスタンスタイプ | `c7a.4xlarge` |
 | `number_of_asrobot_nodes` | AS Robot ノード数 (不要なら `0`) | `0` |
 | `postgres_instance_type` | PostgreSQL インスタンスタイプ | `db.m6i.xlarge` |
-| `postgres_engine_version` | PostgreSQL エンジンバージョン | `16.8` |
+| `postgres_engine_version` | PostgreSQL エンジンバージョン (12〜16 に対応) | `16` |
 | `postgres_username` / `postgres_password` | PostgreSQL 管理者認証情報 | - |
 | `postgres_storage_size` | PostgreSQL ストレージサイズ (GB) | `100` |
 | `postgres_max_storage` | PostgreSQL 最大ストレージサイズ (GB) | `500` |
@@ -188,13 +188,13 @@ cp terraform.tfvars.template terraform.tfvars
 | `aks_subnet_address` | AKS サービス CIDR | `10.2.0.0/16` |
 | `aks_dns_ip` | AKS DNS サービス IP | `10.2.0.10` |
 | `aks_node_size` | AKS ノード VM サイズ | `Standard_F32s_v2` |
-| `kubernetes_version` | AKS Kubernetes バージョン | `1.34` |
+| `kubernetes_version` | AKS Kubernetes バージョン (2.2610.0 は 1.35〜1.37 に対応) | `1.36` |
 | `number_of_cpu_nodes` | CPU ノード数 | `3` |
 | `number_of_asrobot_nodes` | AS Robot ノード数 (不要なら `0`) | `0` |
 | `postgres_hostname` | PostgreSQL サーバー名 (グローバル一意) | `myakspg01` |
 | `postgres_username` / `postgres_password` | PostgreSQL 管理者認証情報 | - |
 | `postgres_subnet_address` | PostgreSQL 委任サブネット CIDR | `10.1.16.0/24` |
-| `postgres_version` | PostgreSQL エンジンバージョン | `16` |
+| `postgres_version` | PostgreSQL エンジンバージョン (12〜16 に対応) | `16` |
 | `postgres_storage_size` | PostgreSQL ストレージサイズ (GB) | `128` |
 | `postgres_sku` | PostgreSQL SKU 名 | `GP_Standard_D4ds_v5` |
 

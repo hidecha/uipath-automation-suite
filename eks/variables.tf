@@ -115,7 +115,7 @@ variable "number_of_gpu_nodes" {
 variable "kubernetes_version" {
   type        = string
   description = "Enter the Kubernetes version for EKS"
-  default     = "1.34"
+  default     = "1.36"
 }
 
 variable "s3_bucket_name" {
@@ -131,8 +131,8 @@ variable "postgres_instance_type" {
 
 variable "postgres_engine_version" {
   type        = string
-  description = "Enter the PostgreSQL engine version"
-  default     = "16.8"
+  description = "Enter the PostgreSQL engine version (Automation Suite 2.2610 supports 12.x-16.x)"
+  default     = "16"
 }
 
 variable "postgres_username" {

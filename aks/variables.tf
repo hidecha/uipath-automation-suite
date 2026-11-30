@@ -99,7 +99,7 @@ variable "aks_node_size" {
 variable "kubernetes_version" {
   type        = string
   description = "Enter the Kubernetes version for AKS"
-  default     = "1.34"
+  default     = "1.36"
 }
 
 variable "number_of_cpu_nodes" {
@@ -138,7 +138,7 @@ variable "postgres_password" {
 
 variable "postgres_version" {
   type        = string
-  description = "Enter the PostgreSQL engine version"
+  description = "Enter the PostgreSQL major version (Automation Suite 2.2610 supports 12-16)"
   default     = "16"
 }
 

@@ -337,7 +337,7 @@ resource "aws_eks_cluster" "eks_cluster" {
   ]
 }
 
-## Add-On (bundled with the cluster; versions pinned to avoid unplanned drift.)
+## Add-On (bundled with the cluster; default version for the cluster Kubernetes version is used.)
 resource "aws_eks_addon" "eks_addons" {
   for_each = toset(["coredns", "kube-proxy"])
 
