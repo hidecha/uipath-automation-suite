@@ -103,7 +103,7 @@ variable "number_of_asrobot_nodes" {
 variable "gpu_instance_type" {
   type        = string
   description = "Enter the EC2 instance type for GPU node group"
-  default     = "g4dn.xlarge"
+  default     = "g5.xlarge"
 }
 
 variable "number_of_gpu_nodes" {
