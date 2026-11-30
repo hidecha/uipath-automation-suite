@@ -355,6 +355,9 @@ resource "aws_eks_addon" "eks_addons" {
 ## VPC CNI addon — uses WARM_IP_TARGET instead of WARM_ENI_TARGET to prevent
 ## IP address exhaustion in /24 node subnets.  Custom networking routes Pod
 ## secondary IPs to the dedicated Pod subnets (100.64.x.x/18).
+## The warm pool is sized for install-time bursts: Automation Suite creates
+## ~40 short-lived check Job pods at once, and WARM_IP_TARGET=5 caused
+## "failed to assign an IP address to container" until ipamd caught up.
 resource "aws_eks_addon" "vpc_cni" {
   cluster_name                = aws_eks_cluster.eks_cluster.name
   addon_name                  = "vpc-cni"
@@ -365,8 +368,10 @@ resource "aws_eks_addon" "vpc_cni" {
     env = {
       AWS_VPC_K8S_CNI_CUSTOM_NETWORK_CFG = "true"
       ENI_CONFIG_LABEL_DEF               = "topology.kubernetes.io/zone"
-      WARM_IP_TARGET                     = "5"
-      MINIMUM_IP_TARGET                  = "3"
+      WARM_IP_TARGET                     = "15"
+      MINIMUM_IP_TARGET                  = "30"
+      AWS_VPC_K8S_CNI_LOGLEVEL           = "INFO"
+      AWS_VPC_K8S_PLUGIN_LOG_LEVEL       = "INFO"
     }
   })
 
