@@ -17,7 +17,7 @@ client_hostname = "client01"
 # SQL Server
 sql_hostname = "myakssql01"
 sql_username = "sql_admin"
-sql_password = "ChangeMe_SqlPassword123!"
+sql_password = "ChangeMe_DbPassword123!"
 
 # Storage
 storage_account = "myaksstr01"
@@ -37,7 +37,7 @@ number_of_asrobot_nodes = 1
 # PostgreSQL
 postgres_hostname       = "myakspg01"
 postgres_username       = "postgres_admin"
-postgres_password       = "ChangeMe_PostgresPassword123!"
+postgres_password       = "ChangeMe_DbPassword123!"
 postgres_subnet_address = "10.1.16.0/24"
 postgres_version        = "16"
 postgres_storage_size   = 128
