@@ -81,14 +81,14 @@ variable "aks_fqdn" {
   description = "Enter a FQDN of AKS for Automation Suite"
 }
 
-variable "aks_subnet_address" {
+variable "aks_service_cidr" {
   type        = string
-  description = "Enter your AKS subnet address space"
+  description = "Enter the Kubernetes service CIDR for AKS (must not overlap with the VNet)"
 }
 
 variable "aks_dns_ip" {
   type        = string
-  description = "Enter your AKS DNS IP address"
+  description = "Enter the cluster DNS service IP address (must be within aks_service_cidr)"
 }
 
 variable "aks_node_size" {
@@ -99,7 +99,24 @@ variable "aks_node_size" {
 variable "kubernetes_version" {
   type        = string
   description = "Enter the Kubernetes version for AKS"
-  default     = "1.36"
+  default     = "1.37"
+}
+
+variable "aks_sku_tier" {
+  type        = string
+  description = "AKS pricing tier (Free, Standard or Premium). Use Standard or higher for an uptime SLA"
+  default     = "Free"
+
+  validation {
+    condition     = contains(["Free", "Standard", "Premium"], var.aks_sku_tier)
+    error_message = "aks_sku_tier must be Free, Standard or Premium."
+  }
+}
+
+variable "availability_zones" {
+  type        = list(string)
+  description = "Availability zones for the AKS node pools. Set to [] in regions without zone support"
+  default     = ["1", "2", "3"]
 }
 
 variable "number_of_cpu_nodes" {
@@ -111,7 +128,7 @@ variable "number_of_cpu_nodes" {
 variable "number_of_asrobot_nodes" {
   type        = number
   description = "Number of dedicated AKS nodes for Automation Suite Serverless Robot"
-  default     = 0
+  default     = 2
 }
 
 variable "enable_public_access" {

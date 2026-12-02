@@ -7,14 +7,14 @@ resource "azurerm_kubernetes_cluster" "aks_cluster" {
 
   dns_prefix              = "${var.res_prefix}-dns"
   kubernetes_version      = var.kubernetes_version
-  sku_tier                = "Free"
+  sku_tier                = var.aks_sku_tier
   private_cluster_enabled = !var.enable_public_access
 
   network_profile {
     network_mode      = "transparent"
     network_plugin    = "azure"
     network_policy    = "calico"
-    service_cidr      = var.aks_subnet_address
+    service_cidr      = var.aks_service_cidr
     dns_service_ip    = var.aks_dns_ip
     load_balancer_sku = "standard"
   }
@@ -26,6 +26,7 @@ resource "azurerm_kubernetes_cluster" "aks_cluster" {
     os_disk_size_gb             = 512
     auto_scaling_enabled        = false
     node_count                  = var.number_of_cpu_nodes
+    zones                       = var.availability_zones
     max_pods                    = 100
     temporary_name_for_rotation = "pooltmp"
   }
@@ -57,6 +58,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "asrobot_pool" {
   vnet_subnet_id        = azurerm_subnet.subnet.id
   os_disk_size_gb       = 512
   node_count            = var.number_of_asrobot_nodes
+  zones                 = var.availability_zones
   max_pods              = 100
 
   node_taints = ["serverless.robot=present:NoSchedule"]

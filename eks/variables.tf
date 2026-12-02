@@ -97,7 +97,7 @@ variable "asrobot_instance_type" {
 variable "number_of_asrobot_nodes" {
   type        = number
   description = "Number of dedicated EKS nodes for Automation Suite Serverless Robot"
-  default     = 0
+  default     = 2
 }
 
 variable "gpu_instance_type" {
@@ -115,7 +115,7 @@ variable "number_of_gpu_nodes" {
 variable "kubernetes_version" {
   type        = string
   description = "Enter the Kubernetes version for EKS"
-  default     = "1.36"
+  default     = "1.37"
 }
 
 variable "s3_bucket_name" {
