@@ -96,6 +96,12 @@ variable "aks_node_size" {
   description = "Enter your AKS Node size"
 }
 
+variable "asrobot_node_size" {
+  type        = string
+  description = "Enter the VM size for the AS Robot node pool"
+  default     = "Standard_D16ls_v5"
+}
+
 variable "kubernetes_version" {
   type        = string
   description = "Enter the Kubernetes version for AKS"

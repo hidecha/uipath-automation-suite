@@ -188,6 +188,7 @@ cp terraform.tfvars.template terraform.tfvars
 | `aks_subnet_address` | AKS サービス CIDR | `10.2.0.0/16` |
 | `aks_dns_ip` | AKS DNS サービス IP | `10.2.0.10` |
 | `aks_node_size` | AKS ノード VM サイズ | `Standard_D32ls_v5` |
+| `asrobot_node_size` | AS Robot ノードプールの VM サイズ | `Standard_D16ls_v5` |
 | `kubernetes_version` | AKS Kubernetes バージョン (2.2610.0 は 1.35〜1.37 に対応) | `1.36` |
 | `number_of_cpu_nodes` | CPU ノード数 | `3` |
 | `number_of_asrobot_nodes` | AS Robot ノード数 (不要なら `0`) | `0` |

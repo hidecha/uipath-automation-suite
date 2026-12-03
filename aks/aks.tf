@@ -54,7 +54,7 @@ resource "azurerm_kubernetes_cluster_node_pool" "asrobot_pool" {
   count                 = var.number_of_asrobot_nodes > 0 ? 1 : 0
   name                  = "asrobot"
   kubernetes_cluster_id = azurerm_kubernetes_cluster.aks_cluster.id
-  vm_size               = var.aks_node_size
+  vm_size               = var.asrobot_node_size
   vnet_subnet_id        = azurerm_subnet.subnet.id
   os_disk_size_gb       = 512
   node_count            = var.number_of_asrobot_nodes
