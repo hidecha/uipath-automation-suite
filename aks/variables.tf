@@ -168,7 +168,7 @@ variable "postgres_storage_size" {
 variable "postgres_sku" {
   type        = string
   description = "Enter the PostgreSQL SKU name"
-  default     = "GP_Standard_D4ds_v5"
+  default     = "GP_Standard_D4ds_v6"
 }
 
 variable "postgres_subnet_address" {

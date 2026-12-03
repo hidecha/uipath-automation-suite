@@ -29,7 +29,7 @@ resource "azurerm_windows_virtual_machine" "bastion_vm" {
   name                  = "${var.res_prefix}-bastion"
   resource_group_name   = azurerm_resource_group.resource_group.name
   location              = azurerm_resource_group.resource_group.location
-  size                  = "Standard_D2as_v4"
+  size                  = "Standard_D2as_v5"
   computer_name         = "bastion"
   admin_username        = var.vm_username
   admin_password        = var.vm_password
@@ -73,7 +73,7 @@ resource "azurerm_linux_virtual_machine" "client_vm" {
   location              = azurerm_resource_group.resource_group.location
   resource_group_name   = azurerm_resource_group.resource_group.name
   network_interface_ids = [azurerm_network_interface.client_nic.id]
-  size                  = "Standard_F2s_v2"
+  size                  = "Standard_D2ls_v5"
 
   os_disk {
     name                 = "${var.res_prefix}-${var.client_hostname}_OsDisk"
