@@ -91,11 +91,11 @@ cp terraform.tfvars.template terraform.tfvars
 | `redis_password` | Redis 認証トークン (16文字以上) | - |
 | `eks_fqdn` | Automation Suite の FQDN | `as.example.com` |
 | `kubernetes_version` | EKS バージョン (2.2610.0 は 1.35〜1.37 に対応) | `1.36` |
-| `cpu_instance_type` | CPU ノードの EC2 インスタンスタイプ | `c7a.8xlarge` |
+| `cpu_instance_type` | CPU ノードの EC2 インスタンスタイプ | `c8a.8xlarge` |
 | `number_of_cpu_nodes` | CPU ノード数 | `3` |
 | `gpu_instance_type` | GPU ノードの EC2 インスタンスタイプ (Computer Vision は VRAM 24GB 以上が必要) | `g5.xlarge` |
 | `number_of_gpu_nodes` | GPU ノード数 (不要なら `0`) | `0` |
-| `asrobot_instance_type` | AS Robot ノードの EC2 インスタンスタイプ | `c7a.4xlarge` |
+| `asrobot_instance_type` | AS Robot ノードの EC2 インスタンスタイプ | `c8a.4xlarge` |
 | `number_of_asrobot_nodes` | AS Robot ノード数 (不要なら `0`) | `0` |
 | `postgres_instance_type` | PostgreSQL インスタンスタイプ | `db.m6i.xlarge` |
 | `postgres_engine_version` | PostgreSQL エンジンバージョン (12〜16 に対応) | `16` |

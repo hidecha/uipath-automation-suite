@@ -79,7 +79,7 @@ variable "eks_fqdn" {
 variable "cpu_instance_type" {
   type        = string
   description = "Enter the EC2 instance type for CPU node group"
-  default     = "c7a.8xlarge"
+  default     = "c8a.8xlarge"
 }
 
 variable "number_of_cpu_nodes" {
@@ -91,7 +91,7 @@ variable "number_of_cpu_nodes" {
 variable "asrobot_instance_type" {
   type        = string
   description = "Enter the EC2 instance type for AS Robot node group"
-  default     = "c7a.4xlarge"
+  default     = "c8a.4xlarge"
 }
 
 variable "number_of_asrobot_nodes" {

@@ -40,8 +40,8 @@ resource "aws_subnet" "subnet_private" {
 }
 
 ## Secondary CIDR for Pod networking.
-## /24 node subnets only hold 254 IPs — a single c7a.8xlarge can consume up
-## to 240 secondary IPs, so Automation Suite (200+ Pods) quickly exhausts the
+## /24 node subnets only hold 254 IPs — a single c8a.8xlarge can consume up
+## to 390 secondary IPs, so Automation Suite (200+ Pods) quickly exhausts the
 ## address space.  A dedicated Pod CIDR with large /18 subnets eliminates this.
 resource "aws_vpc_ipv4_cidr_block_association" "pod_cidr" {
   vpc_id     = aws_vpc.vpc.id
