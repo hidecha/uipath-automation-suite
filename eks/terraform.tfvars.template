@@ -10,7 +10,7 @@ my_ip                = "x.x.x.x"
 enable_public_access = false
 
 # SQL Server
-db_instance_type = "db.m6i.2xlarge"
+db_instance_type = "db.m8i.2xlarge"
 sql_username     = "sql_admin"
 sql_password     = "ChangeMe_SqlPassword123!"
 
@@ -29,7 +29,7 @@ kubernetes_version    = "1.37"
 s3_bucket_name        = "myeksprefix-*"
 
 # PostgreSQL
-postgres_instance_type  = "db.m6i.xlarge"
+postgres_instance_type  = "db.m7i.xlarge"
 postgres_engine_version = "16"
 postgres_username       = "postgres_admin"
 postgres_password       = "ChangeMe_PostgresPassword123!"

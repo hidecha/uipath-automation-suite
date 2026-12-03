@@ -51,7 +51,7 @@ variable "enable_public_access" {
 variable "db_instance_type" {
   type        = string
   description = "Enter the DB instance type for SQL Server"
-  default     = "db.m6i.2xlarge"
+  default     = "db.m8i.2xlarge"
 }
 
 variable "sql_username" {
@@ -126,7 +126,7 @@ variable "s3_bucket_name" {
 variable "postgres_instance_type" {
   type        = string
   description = "Enter the DB instance type for PostgreSQL"
-  default     = "db.m6i.xlarge"
+  default     = "db.m7i.xlarge"
 }
 
 variable "postgres_engine_version" {

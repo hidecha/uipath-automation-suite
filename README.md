@@ -87,7 +87,7 @@ cp terraform.tfvars.template terraform.tfvars
 | `my_ip` | Bastion RDP 接続元 IP | `203.0.113.1` |
 | `enable_public_access` | EKS パブリックアクセスの有効化 | `false` |
 | `sql_username` / `sql_password` | SQL Server 管理者認証情報 | - |
-| `db_instance_type` | SQL Server インスタンスタイプ | `db.m6i.2xlarge` |
+| `db_instance_type` | SQL Server インスタンスタイプ | `db.m8i.2xlarge` |
 | `redis_password` | Redis 認証トークン (16文字以上) | - |
 | `eks_fqdn` | Automation Suite の FQDN | `as.example.com` |
 | `kubernetes_version` | EKS バージョン (2.2610.0 は 1.35〜1.37 に対応) | `1.36` |
@@ -97,7 +97,7 @@ cp terraform.tfvars.template terraform.tfvars
 | `number_of_gpu_nodes` | GPU ノード数 (不要なら `0`) | `0` |
 | `asrobot_instance_type` | AS Robot ノードの EC2 インスタンスタイプ | `c8a.4xlarge` |
 | `number_of_asrobot_nodes` | AS Robot ノード数 (不要なら `0`) | `0` |
-| `postgres_instance_type` | PostgreSQL インスタンスタイプ | `db.m6i.xlarge` |
+| `postgres_instance_type` | PostgreSQL インスタンスタイプ | `db.m7i.xlarge` |
 | `postgres_engine_version` | PostgreSQL エンジンバージョン (12〜16 に対応) | `16` |
 | `postgres_username` / `postgres_password` | PostgreSQL 管理者認証情報 | - |
 | `postgres_storage_size` | PostgreSQL ストレージサイズ (GB) | `100` |
