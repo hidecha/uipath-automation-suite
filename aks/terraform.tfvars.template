@@ -31,7 +31,7 @@ aks_service_cidr        = "10.2.0.0/16"
 aks_dns_ip              = "10.2.0.10"
 aks_node_size           = "Standard_D32ls_v5"
 kubernetes_version      = "1.37"
-number_of_cpu_nodes     = 3
+number_of_cpu_nodes     = 4
 number_of_asrobot_nodes = 2
 asrobot_node_size       = "Standard_D16ls_v5"
 
