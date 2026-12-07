@@ -1,0 +1,36 @@
+res_prefix = "myvmprefix"
+rg_name    = "myvmprefix-rg"
+location   = "Japan East"
+tags = {
+  Owner   = "your-email@example.com"
+  Project = "YourProject"
+}
+my_ip                = "x.x.x.x"
+enable_public_access = false
+
+# Network
+vnet_address           = "10.1.0.0/16"
+public_subnet_address  = "10.1.0.0/24"
+private_subnet_address = "10.1.1.0/24"
+internal_domain        = "lab.test"
+
+# VMs (common)
+vm_username        = "vm_admin"
+vm_password        = "ChangeMe_VmPassword123!"
+as_fqdn            = "as.lab.test"
+availability_zones = ["1", "2", "3"]
+rhel_image_sku     = "97-gen2"
+
+# Automation Suite nodes
+server_vm_size          = "Standard_F32s_v2"
+asrobot_vm_size         = "Standard_F16s_v2"
+number_of_asrobot_nodes = 2
+
+# Infrastructure VMs (gateway / SQL Server / PostgreSQL / NFS)
+gateway_vm_size         = "Standard_D2s_v5"
+sql_vm_size             = "Standard_E8s_v5"
+sql_data_disk_size      = 512
+postgres_vm_size        = "Standard_D4s_v5"
+postgres_data_disk_size = 256
+nfs_vm_size             = "Standard_D2s_v5"
+nfs_data_disk_size      = 1024
