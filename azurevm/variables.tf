@@ -92,7 +92,7 @@ variable "rhel_image_sku" {
 variable "server_vm_size" {
   type        = string
   description = "Enter the VM size for server nodes"
-  default     = "Standard_F32s_v2"
+  default     = "Standard_D32ls_v5"
 }
 
 variable "number_of_server_nodes" {
@@ -109,7 +109,7 @@ variable "number_of_server_nodes" {
 variable "asrobot_vm_size" {
   type        = string
   description = "Enter the VM size for Automation Suite Robots agent nodes"
-  default     = "Standard_F16s_v2"
+  default     = "Standard_D16ls_v5"
 }
 
 variable "number_of_asrobot_nodes" {
