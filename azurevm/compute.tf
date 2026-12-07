@@ -51,11 +51,13 @@ resource "azurerm_windows_virtual_machine" "bastion_vm" {
 ### Automation Suite nodes (RHEL)
 
 locals {
-  # Server nodes: one per availability zone (3 server nodes are required for
-  # the multi-node HA-ready production profile)
-  # Private IP: <private subnet>.11 - .13
+  # Server nodes: spread across availability zones (round robin).
+  # The multi-node HA-ready production profile requires at least 3 server
+  # nodes. UiPath recommends an odd number (etcd quorum); 4 nodes still
+  # tolerate only 1 node failure.
+  # Private IP: <private subnet>.11 -
   server_nodes = {
-    for i in range(3) : "server${format("%02d", i + 1)}" => {
+    for i in range(var.number_of_server_nodes) : "server${format("%02d", i + 1)}" => {
       size = var.server_vm_size
       zone = length(var.availability_zones) > 0 ? var.availability_zones[i % length(var.availability_zones)] : null
       ip   = cidrhost(var.private_subnet_address, 11 + i)

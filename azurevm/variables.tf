@@ -95,6 +95,17 @@ variable "server_vm_size" {
   default     = "Standard_F32s_v2"
 }
 
+variable "number_of_server_nodes" {
+  type        = number
+  description = "Number of server nodes (3 or more). UiPath recommends an odd number for etcd quorum"
+  default     = 4
+
+  validation {
+    condition     = var.number_of_server_nodes >= 3 && var.number_of_server_nodes <= 9
+    error_message = "number_of_server_nodes must be between 3 and 9 (private IP .11 - .19)."
+  }
+}
+
 variable "asrobot_vm_size" {
   type        = string
   description = "Enter the VM size for Automation Suite Robots agent nodes"
