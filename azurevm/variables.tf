@@ -109,7 +109,7 @@ variable "number_of_server_nodes" {
 variable "asrobot_vm_size" {
   type        = string
   description = "Enter the VM size for Automation Suite Robots agent nodes"
-  default     = "Standard_D16ls_v5"
+  default     = "Standard_D8s_v5"
 }
 
 variable "number_of_asrobot_nodes" {
@@ -144,8 +144,8 @@ variable "ceph_disk_size" {
 
 variable "package_cache_disk_size" {
   type        = number
-  description = "Package cache disk size in GB (Automation Suite Robots nodes only, 15 GB or more)"
-  default     = 32
+  description = "Package cache disk size in GB (Automation Suite Robots nodes only, 15 GB or more, calculator: 35 GB). Premium SSD 64 GB (P6) is billed for 33-64 GB"
+  default     = 64
 }
 
 ### Infrastructure VMs (instead of managed services)
@@ -159,13 +159,13 @@ variable "gateway_vm_size" {
 variable "sql_vm_size" {
   type        = string
   description = "VM size of the SQL Server VM"
-  default     = "Standard_E8s_v5"
+  default     = "Standard_D8s_v5"
 }
 
 variable "sql_data_disk_size" {
   type        = number
   description = "Data disk size in GB of the SQL Server VM (mounted on /mssql)"
-  default     = 512
+  default     = 256
 }
 
 variable "postgres_vm_size" {
@@ -176,18 +176,18 @@ variable "postgres_vm_size" {
 
 variable "postgres_data_disk_size" {
   type        = number
-  description = "Data disk size in GB of the PostgreSQL VM (mounted on /var/lib/pgsql)"
+  description = "Data disk size in GB of the PostgreSQL VM (mounted on /var/lib/pgsql, calculator: 228 GB / 600 IOPS). Premium SSD 256 GB (P15) provides 1100 IOPS"
   default     = 256
 }
 
 variable "nfs_vm_size" {
   type        = string
   description = "VM size of the NFS server VM"
-  default     = "Standard_D2s_v5"
+  default     = "Standard_D4ls_v5"
 }
 
 variable "nfs_data_disk_size" {
   type        = number
-  description = "Data disk size in GB of the NFS server VM (mounted on /export, Studio Web needs about 450 GB)"
+  description = "Data disk size in GB of the NFS server VM (mounted on /export, calculator: 450 GB for Studio Web). The backup export is also placed on this disk"
   default     = 1024
 }

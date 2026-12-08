@@ -24,14 +24,14 @@ rhel_image_sku     = "97-gen2"
 # Automation Suite nodes
 number_of_server_nodes  = 4
 server_vm_size          = "Standard_D32ls_v5"
-asrobot_vm_size         = "Standard_D16ls_v5"
+asrobot_vm_size         = "Standard_D8s_v5"
 number_of_asrobot_nodes = 2
 
 # Infrastructure VMs (gateway / SQL Server / PostgreSQL / NFS)
 gateway_vm_size         = "Standard_D2s_v5"
-sql_vm_size             = "Standard_E8s_v5"
-sql_data_disk_size      = 512
+sql_vm_size             = "Standard_D8s_v5"
+sql_data_disk_size      = 256
 postgres_vm_size        = "Standard_D4s_v5"
 postgres_data_disk_size = 256
-nfs_vm_size             = "Standard_D2s_v5"
+nfs_vm_size             = "Standard_D4ls_v5"
 nfs_data_disk_size      = 1024
