@@ -109,7 +109,7 @@ variable "number_of_server_nodes" {
 variable "asrobot_vm_size" {
   type        = string
   description = "Enter the VM size for Automation Suite Robots agent nodes"
-  default     = "Standard_D8s_v5"
+  default     = "Standard_D16ls_v5"
 }
 
 variable "number_of_asrobot_nodes" {
