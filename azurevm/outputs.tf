@@ -15,6 +15,10 @@ output "server_private_ip_addresses" {
   value = local.server_ips
 }
 
+output "agent_private_ip_addresses" {
+  value = local.agent_ips
+}
+
 output "asrobot_private_ip_addresses" {
   value = { for k, v in local.asrobot_nodes : k => v.ip }
 }

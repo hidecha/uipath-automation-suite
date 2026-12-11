@@ -22,8 +22,10 @@ availability_zones = ["1", "2", "3"]
 rhel_image_sku     = "97-gen2"
 
 # Automation Suite nodes
-number_of_server_nodes  = 4
+number_of_server_nodes  = 3
 server_vm_size          = "Standard_D32ls_v5"
+number_of_agent_nodes   = 1
+agent_vm_size           = "Standard_D32ls_v5"
 number_of_asrobot_nodes = 2
 asrobot_vm_size         = "Standard_D16ls_v5"
 

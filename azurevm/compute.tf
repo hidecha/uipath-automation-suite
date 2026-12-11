@@ -54,13 +54,24 @@ locals {
   # Server nodes: spread across availability zones (round robin).
   # The multi-node HA-ready production profile requires at least 3 server
   # nodes. UiPath recommends an odd number (etcd quorum); 4 nodes still
-  # tolerate only 1 node failure.
+  # tolerate only 1 node failure. Add agent nodes to scale out the capacity.
   # Private IP: <private subnet>.11 -
   server_nodes = {
     for i in range(var.number_of_server_nodes) : "server${format("%02d", i + 1)}" => {
       size = var.server_vm_size
       zone = length(var.availability_zones) > 0 ? var.availability_zones[i % length(var.availability_zones)] : null
       ip   = cidrhost(var.private_subnet_address, 11 + i)
+    }
+  }
+
+  # Agent nodes (worker nodes, not dedicated to Automation Suite Robots):
+  # spread across availability zones
+  # Private IP: <private subnet>.51 -
+  agent_nodes = {
+    for i in range(var.number_of_agent_nodes) : "agent${format("%02d", i + 1)}" => {
+      size = var.agent_vm_size
+      zone = length(var.availability_zones) > 0 ? var.availability_zones[i % length(var.availability_zones)] : null
+      ip   = cidrhost(var.private_subnet_address, 51 + i)
     }
   }
 
@@ -74,8 +85,9 @@ locals {
     }
   }
 
-  all_nodes  = merge(local.server_nodes, local.asrobot_nodes)
+  all_nodes  = merge(local.server_nodes, local.agent_nodes, local.asrobot_nodes)
   server_ips = { for k, v in local.server_nodes : k => v.ip }
+  agent_ips  = { for k, v in local.agent_nodes : k => v.ip }
 
   # Data disks per node. The LUN is fixed so that the device can be identified
   # on the OS side with /dev/disk/azure/scsi1/lun<N>.
@@ -84,6 +96,9 @@ locals {
     etcd        = { lun = 1, size = var.etcd_disk_size }
     data        = { lun = 2, size = var.data_disk_size }
     objectstore = { lun = 3, size = var.ceph_disk_size }
+  }
+  agent_disks = {
+    cluster = { lun = 0, size = var.cluster_disk_size }
   }
   asrobot_disks = {
     cluster      = { lun = 0, size = var.cluster_disk_size }
@@ -94,6 +109,11 @@ locals {
     [
       for node, n in local.server_nodes : {
         for disk, d in local.server_disks : "${node}-${disk}" => merge(d, { node = node, zone = n.zone })
+      }
+    ],
+    [
+      for node, n in local.agent_nodes : {
+        for disk, d in local.agent_disks : "${node}-${disk}" => merge(d, { node = node, zone = n.zone })
       }
     ],
     [

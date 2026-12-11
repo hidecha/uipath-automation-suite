@@ -98,11 +98,28 @@ variable "server_vm_size" {
 variable "number_of_server_nodes" {
   type        = number
   description = "Number of server nodes (3 or more). UiPath recommends an odd number for etcd quorum"
-  default     = 4
+  default     = 3
 
   validation {
     condition     = var.number_of_server_nodes >= 3 && var.number_of_server_nodes <= 9
     error_message = "number_of_server_nodes must be between 3 and 9 (private IP .11 - .19)."
+  }
+}
+
+variable "agent_vm_size" {
+  type        = string
+  description = "Enter the VM size for agent nodes (not dedicated to Automation Suite Robots). Standard_D32ls_v5: 32 vCPU / 64 GiB"
+  default     = "Standard_D32ls_v5"
+}
+
+variable "number_of_agent_nodes" {
+  type        = number
+  description = "Number of agent nodes (not dedicated to Automation Suite Robots, 0 to disable)"
+  default     = 1
+
+  validation {
+    condition     = var.number_of_agent_nodes >= 0 && var.number_of_agent_nodes <= 49
+    error_message = "number_of_agent_nodes must be between 0 and 49 (private IP .51 - .99)."
   }
 }
 
@@ -120,7 +137,7 @@ variable "number_of_asrobot_nodes" {
 
 variable "cluster_disk_size" {
   type        = number
-  description = "Cluster disk size in GB (/var/lib/rancher, /var/lib/kubelet, /opt/UiPathAutomationSuite)"
+  description = "Cluster disk size in GB (/var/lib/rancher, /var/lib/kubelet, /opt/UiPathAutomationSuite). Used by all node types (server / agent / AS Robots)"
   default     = 256
 }
 

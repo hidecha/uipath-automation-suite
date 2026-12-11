@@ -1,7 +1,9 @@
 ### Gateway VM (RHEL)
 ##
 ## Replaces the managed network services with a single VM:
-##   - Load balancer : HAProxy (L4 / TCP) 443, 6443, 9345 -> server nodes
+##   - Load balancer : HAProxy (L4 / TCP) 443 -> server nodes + agent nodes
+##                                        6443, 9345 -> server nodes
+##                     (AS Robots nodes are not registered)
 ##   - DNS           : dnsmasq
 ##                       <as_fqdn> and *.<as_fqdn> -> gateway VM (HAProxy)
 ##                       sql / pg / nfs .<internal_domain> -> each VM
