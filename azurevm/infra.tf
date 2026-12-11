@@ -35,6 +35,11 @@ resource "azurerm_network_interface" "infra_nic" {
     private_ip_address_allocation = "Static"
     private_ip_address            = each.value.ip
   }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_linux_virtual_machine" "infra" {
@@ -65,6 +70,11 @@ resource "azurerm_linux_virtual_machine" "infra" {
     sku       = var.rhel_image_sku
     version   = "latest"
   }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_managed_disk" "infra_disk" {
@@ -77,6 +87,11 @@ resource "azurerm_managed_disk" "infra_disk" {
   create_option        = "Empty"
   disk_size_gb         = each.value.disk_size
   zone                 = local.infra_zone
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_virtual_machine_data_disk_attachment" "infra_disk_attach" {

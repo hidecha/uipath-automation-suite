@@ -6,6 +6,11 @@ resource "azurerm_public_ip" "bastion_pip" {
   resource_group_name = azurerm_resource_group.resource_group.name
   allocation_method   = "Static"
   sku                 = "Standard"
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_network_interface" "bastion_nic" {
@@ -22,6 +27,11 @@ resource "azurerm_network_interface" "bastion_nic" {
     private_ip_address_allocation = "Static"
     private_ip_address            = local.bastion_ip
     public_ip_address_id          = azurerm_public_ip.bastion_pip.id
+  }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
 
@@ -45,6 +55,11 @@ resource "azurerm_windows_virtual_machine" "bastion_vm" {
     offer     = "WindowsServer"
     sku       = "2022-datacenter-g2"
     version   = "latest"
+  }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
 
@@ -141,6 +156,11 @@ resource "azurerm_network_interface" "node_nic" {
     private_ip_address_allocation = "Static"
     private_ip_address            = each.value.ip
   }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_linux_virtual_machine" "node" {
@@ -173,6 +193,11 @@ resource "azurerm_linux_virtual_machine" "node" {
     sku       = var.rhel_image_sku
     version   = "latest"
   }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_managed_disk" "node_disk" {
@@ -185,13 +210,55 @@ resource "azurerm_managed_disk" "node_disk" {
   create_option        = "Empty"
   disk_size_gb         = each.value.size
   zone                 = each.value.zone
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
-resource "azurerm_virtual_machine_data_disk_attachment" "node_disk_attach" {
-  for_each = local.node_disks
+# Data disk attachments are split by LUN and applied one LUN at a time.
+# Attaching several disks to the same VM in parallel updates the VM
+# concurrently and fails with 409 ConflictingConcurrentWriteNotAllowed.
+# Disks of different VMs are still attached in parallel.
+resource "azurerm_virtual_machine_data_disk_attachment" "node_disk_attach_lun0" {
+  for_each = { for k, v in local.node_disks : k => v if v.lun == 0 }
 
   managed_disk_id    = azurerm_managed_disk.node_disk[each.key].id
   virtual_machine_id = azurerm_linux_virtual_machine.node[each.value.node].id
   lun                = each.value.lun
   caching            = "None"
+}
+
+resource "azurerm_virtual_machine_data_disk_attachment" "node_disk_attach_lun1" {
+  for_each = { for k, v in local.node_disks : k => v if v.lun == 1 }
+
+  managed_disk_id    = azurerm_managed_disk.node_disk[each.key].id
+  virtual_machine_id = azurerm_linux_virtual_machine.node[each.value.node].id
+  lun                = each.value.lun
+  caching            = "None"
+
+  depends_on = [azurerm_virtual_machine_data_disk_attachment.node_disk_attach_lun0]
+}
+
+resource "azurerm_virtual_machine_data_disk_attachment" "node_disk_attach_lun2" {
+  for_each = { for k, v in local.node_disks : k => v if v.lun == 2 }
+
+  managed_disk_id    = azurerm_managed_disk.node_disk[each.key].id
+  virtual_machine_id = azurerm_linux_virtual_machine.node[each.value.node].id
+  lun                = each.value.lun
+  caching            = "None"
+
+  depends_on = [azurerm_virtual_machine_data_disk_attachment.node_disk_attach_lun1]
+}
+
+resource "azurerm_virtual_machine_data_disk_attachment" "node_disk_attach_lun3" {
+  for_each = { for k, v in local.node_disks : k => v if v.lun == 3 }
+
+  managed_disk_id    = azurerm_managed_disk.node_disk[each.key].id
+  virtual_machine_id = azurerm_linux_virtual_machine.node[each.value.node].id
+  lun                = each.value.lun
+  caching            = "None"
+
+  depends_on = [azurerm_virtual_machine_data_disk_attachment.node_disk_attach_lun2]
 }

@@ -12,6 +12,11 @@ resource "azurerm_virtual_network" "vnet" {
   address_space       = [var.vnet_address]
   location            = azurerm_resource_group.resource_group.location
   resource_group_name = azurerm_resource_group.resource_group.name
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_subnet" "public" {
@@ -49,6 +54,11 @@ resource "azurerm_route_table" "private_rt" {
     next_hop_type          = "VirtualAppliance"
     next_hop_in_ip_address = local.gateway_ip
   }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_subnet_route_table_association" "private_rt_assoc" {
@@ -64,6 +74,11 @@ resource "azurerm_network_security_group" "public_nsg" {
   name                = "${var.res_prefix}-public-nsg"
   location            = azurerm_resource_group.resource_group.location
   resource_group_name = azurerm_resource_group.resource_group.name
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_network_security_rule" "rdp" {
@@ -125,6 +140,11 @@ resource "azurerm_network_security_group" "private_nsg" {
   name                = "${var.res_prefix}-private-nsg"
   location            = azurerm_resource_group.resource_group.location
   resource_group_name = azurerm_resource_group.resource_group.name
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_subnet_network_security_group_association" "private_nsg_assoc" {

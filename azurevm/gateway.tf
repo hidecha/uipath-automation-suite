@@ -27,6 +27,11 @@ resource "azurerm_public_ip" "gateway_pip" {
   allocation_method   = "Static"
   sku                 = "Standard"
   zones               = local.infra_zone != null ? [local.infra_zone] : null
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
+  }
 }
 
 resource "azurerm_network_interface" "gateway_nic" {
@@ -42,6 +47,11 @@ resource "azurerm_network_interface" "gateway_nic" {
     private_ip_address_allocation = "Static"
     private_ip_address            = local.gateway_ip
     public_ip_address_id          = azurerm_public_ip.gateway_pip.id
+  }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
 
@@ -70,5 +80,10 @@ resource "azurerm_linux_virtual_machine" "gateway" {
     offer     = "RHEL"
     sku       = var.rhel_image_sku
     version   = "latest"
+  }
+
+  # Tags may be added by Azure Policy (e.g. inherited from the resource group)
+  lifecycle {
+    ignore_changes = [tags]
   }
 }
